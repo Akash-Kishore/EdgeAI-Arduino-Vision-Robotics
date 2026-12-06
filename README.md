@@ -17,3 +17,20 @@ A Python environment with OpenCV, NumPy, MediaPipe, pyFirmata and pySerial cover
 ## Status
 
 Educational prototypes. The signal detector is threshold-based rather than a trained traffic-light classifier. The Arduino receiver and complete vehicle safety logic are not provided in this checkout; do not rely on the demos for real road operation.
+
+## Prerequisites and launch
+
+Choose a Python and MediaPipe combination that exposes `mp.solutions.hands`. No Python version, requirements file, or lockfile is committed. Install only the packages for the script you intend to try, and configure the serial port before opening either hardware demo. The drawing demo is webcam-only.
+
+```text
+python -m pip install opencv-python numpy mediapipe pyfirmata pyserial
+python Arial_Scribble.py
+python Gesture_Control_LED.py
+python Signal_Detection_Car.py
+```
+
+Run one script at a time. The LED demo expects [Arduino StandardFirmata](https://github.com/firmata/arduino). The signal demo expects a serial receiver at 9600 baud. There is no automated test suite. Commands and hardware were untested during this review.
+
+## Sources and output
+
+The two gesture scripts use [MediaPipe Hands](https://chuoling.github.io/mediapipe/solutions/hands.html) for hand landmarks and [OpenCV](https://opencv.org/) for the webcam and drawing. The signal script uses OpenCV masks, NumPy and pySerial, with no training data. The [drawing-tool illustration](Arial_Scribble_tools.jpeg) is committed without a source attribution.
